@@ -58,9 +58,11 @@ def get_skills():
                     break
                 else:
                     print("Error! Score must be between (0, 100).")
+                    return
 
             except ValueError:
                 print("Value Error!, try again")
+                return
 
         skills.append({
             "name": skill_name,
@@ -113,7 +115,34 @@ def show():
     for k, v in data.items():
         txt = (f'{k} - {v}')
         print(txt)
-#show()
+
+
+
+def search_karvand_by_id():
+    data = load_data()
+    #print(data)
+    #print(type(data))
+    try:
+        user_id = int(input("Enter karvand id: "))
+    except ValueError:
+        print("Value Error! Please enter a number: ")
+        return
+
+    for karvand in data["karvands"]:
+        if karvand["id"] == user_id:
+            print(f"Full Name: {karvand['full_name']}")
+            print(f"Email: {karvand['email']}")
+            print(f"City: {karvand['city']}")
+            print(f"Degree: {karvand['education']['degree']}")
+            print(f"Field: {karvand['education']['field']}")
+
+            for skill in karvand["skills"]:
+                print(
+                    f"skill:{skill['name']}, level:{skill['level']}, Score:{skill['score']}"
+                )
+            return
+
+    print("Karvand with this ID was not found.")  
 
 
 def execute():
@@ -122,7 +151,7 @@ def execute():
     -Add
     -Show
     -Search by id
-    -Search bu skill
+    -Search by skill
     -Edit
     -Delete
     -Report
@@ -130,12 +159,11 @@ def execute():
     '''
     user_input = input(msg).lower()
     if user_input == 'add' :
-        try:
-            add()
-        except ValueError:
-            print('')
+        add()
     elif user_input == 'show':
         show()
-
+    elif user_input == 'search by id':
+        search_karvand_by_id()
+        
 while True:
     execute()
