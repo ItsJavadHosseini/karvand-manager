@@ -109,15 +109,78 @@ def add():
     save_data(data)
 
 def show():
-    data = dict(load_data())['karvands'][0]
-    #print(data)
-    #print(type(data))
-    for k, v in data.items():
-        txt = (f'{k} - {v}')
-        print(txt)
+    data = load_data()
 
+    for karvand in data["karvands"]:
+        
 
+        print(f"ID : {karvand['id']}")
+        print(f"Name : {karvand['full_name']}")
+        print(f"Email : {karvand['email']}")
+        print(f"City : {karvand['city']}")
 
+        print("Education:")
+        print(f" Degree : {karvand['education']['degree']}")
+        print(f" Field  : {karvand['education']['field']}")
+        for skill in karvand["skills"]:
+            print(f"skill:{skill['name']}, level:{skill['level']}, Score:{skill['score']}")
+def edit_karvand_by_id():
+    data = load_data()
+
+    try:
+        user_id = int(input("Enter karvand id: "))
+    except ValueError:
+        print("Value Error! Please enter a number.")
+        return
+
+    for item in data["karvands"]:
+        if item["id"] == user_id:
+
+            msg = """
+            email
+            city
+            """
+
+            user_input = input(msg).lower()
+            new_value = input("Enter new value: ")
+
+            if user_input == "email":
+                item["email"] = new_value
+
+            elif user_input == "city":
+                item["city"] = new_value
+
+            else:
+                print("Invalid field.")
+                return
+
+            save_data(data)
+            print("Updated successfully.")
+            return
+
+    print("This id does not exist.")
+def del_karvand_by_id():
+    data = load_data()
+
+    try:
+        user_id = int(input("Enter karvand id: "))
+    except ValueError:
+        print("Value Error! Please enter a number.")
+        return
+
+    for item in data["karvands"]:
+        if item["id"] == user_id:
+            data["karvands"].remove(item)
+            save_data(data)
+            print("Karvand deleted successfully.")
+            return
+
+    print("This id does not exist.")
+    print(data['karvands'])
+    # print(type(data['karvands']))
+    # save_data(data)         
+
+                
 def search_karvand_by_id():
     data = load_data()
     #print(data)
@@ -145,16 +208,14 @@ def search_karvand_by_id():
     print("Karvand with this ID was not found.")  
 
 
-def execute():
+while True:
     msg = '''
     Please Enter your choice:
     -Add
     -Show
     -Search by id
-    -Search by skill
     -Edit
     -Delete
-    -Report
     -Exit
     '''
     user_input = input(msg).lower()
@@ -164,6 +225,12 @@ def execute():
         show()
     elif user_input == 'search by id':
         search_karvand_by_id()
-        
-while True:
-    execute()
+    elif user_input == 'edit':
+        edit_karvand_by_id()  
+    elif user_input == 'delete':
+        del_karvand_by_id()
+    elif user_input == 'exit':
+        break
+    else:
+        print('')
+        continue

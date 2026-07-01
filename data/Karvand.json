@@ -8,7 +8,7 @@
             "id": 1,
             "full_name": "Javad Hosseini",
             "email": "Javad@gmail.com",
-            "city": "Kermanshah",
+            "city": "shiraz",
             "education": {
                 "degree": "kardani",
                 "field": "computer"
@@ -18,23 +18,6 @@
                     "name": "python",
                     "level": "junior",
                     "score": 5
-                }
-            ]
-        },
-        {
-            "id": 2,
-            "full_name": "Mohammad javad",
-            "email": "mohammad@yahoo.com",
-            "city": "tehran",
-            "education": {
-                "degree": "diplom",
-                "field": "tajrobi"
-            },
-            "skills": [
-                {
-                    "name": "python",
-                    "level": "junior",
-                    "score": 67
                 }
             ]
         }
